@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eaint Myet Chel: SSI Website</title>
+    <link rel="stylesheet" href="/ssi/styles.css">
+</head>
+<body>
+    <!--#include file="includes/header.html" -->
+
+    <main>
+        <h1>Welcome to Eaint's SSI website!</h1>
+        <p>
+            This page is part of my CIS 047 coursework at
+            <a href="https://www.sjcc.edu/">San Jos&eacute; City College</a>.
+            It uses server side includes, so the header and footer are written
+            once and shared by every page.
+        </p>
+        <p>
+            It's currently
+            <!--#config timefmt="%A, %B %e, %Y, at %I:%M:%S %p %Z" -->
+            <!--#echo var="DATE_LOCAL" -->.
+        </p>
+        <p>
+            <!--#if expr="%{TIME_WDAY} -eq 1" -->Happy Monday!
+            <!--#elif expr="%{TIME_WDAY} -eq 2" -->Happy Tuesday!
+            <!--#elif expr="%{TIME_WDAY} -eq 3" -->Happy Wednesday!
+            <!--#elif expr="%{TIME_WDAY} -eq 4" -->Happy Thursday!
+            <!--#elif expr="%{TIME_WDAY} -eq 5" -->Happy Friday!
+            <!--#elif expr="%{TIME_WDAY} -eq 6" -->Happy Saturday!
+            <!--#else -->Happy Sunday!
+            <!--#endif -->
+        </p>
+    </main>
+
+    <!--#include file="includes/footer.shtml" -->
+</body>
+</html>

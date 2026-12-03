@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <p>
+    <!--#if expr="%{TIME_HOUR} -lt 12" -->Good morning!
+    <!--#elif expr="%{TIME_HOUR} -lt 18" -->Good afternoon!
+    <!--#else -->Good evening!
+    <!--#endif -->
+  </p>
+  <p>
+    Copyright &copy;
+    <!--#config timefmt="%Y" --><!--#echo var="DATE_LOCAL" -->
+    Eaint Myet Chel
+  </p>
+  <p>
+    Last updated:
+    <!--#config timefmt="%B %e, %Y" --><!--#echo var="LAST_MODIFIED" -->
+  </p>
+</footer>
