@@ -1,0 +1,74 @@
+/* Shared styles for every page in the php-site folder */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+.site-header {
+    padding: 1rem;
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-variant: small-caps;
+    color: #990000;
+    text-align: center;
+    background: #ffc;
+}
+
+.site-name {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Navigation links in a row, centered under the site name */
+.site-header ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-header a {
+    color: #990000;
+    font-weight: bold;
+}
+
+main,
+.site-footer {
+    /* Full width minus 2rem on small screens; never wider than 60rem */
+    width: min(100% - 2rem, 60rem);
+    margin: 1rem auto;
+    padding: 1rem;
+    border: 1px solid #000;
+    border-radius: 1rem;
+    background: #fcf;
+}
+
+.site-footer {
+    text-align: center;
+    background: #99f;
+}
+/* The link for the page you're on */
+.site-header a[aria-current="page"] {
+    text-decoration: none;
+    border-bottom: 0.2rem solid;
+}
+/* Visible feedback for navigation links */
+.site-header a:hover {
+    background: #990000;
+    color: #ffc;
+}
+
+.site-header a:focus-visible {
+    outline: 0.2rem solid #990000;
+    outline-offset: 0.2rem;
+}
