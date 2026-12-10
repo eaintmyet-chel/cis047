@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Lookup | CIS 047</title>
+    <style>
+        :root {
+            --bg: #eef4f7;
+            --ink: #15303d;
+            --muted: #3f5a68;
+            --panel: #ffffff;
+            --accent: #0b5c7a;
+            --accent-ink: #ffffff;
+            --line: #b9cdd8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+        main {
+            max-width: 36rem;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem;
+        }
+        h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 0.5rem; }
+        p { max-width: 60ch; }
+        form {
+            background: var(--panel);
+            border: 2px solid var(--line);
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+        label, legend { display: block; font-weight: bold; margin-bottom: 0.4rem; }
+        input[type="text"] {
+            width: 100%;
+            font: inherit;
+            padding: 0.6rem 0.7rem;
+            border: 2px solid var(--muted);
+            border-radius: 0.35rem;
+        }
+        fieldset { border: 0; padding: 0; margin: 1.1rem 0; }
+        .unit { display: inline-block; margin-right: 1.25rem; font-weight: normal; }
+        button {
+            font: inherit;
+            font-weight: bold;
+            background: var(--accent);
+            color: var(--accent-ink);
+            border: 0;
+            border-radius: 0.35rem;
+            padding: 0.7rem 1.4rem;
+            cursor: pointer;
+        }
+        button:hover { background: #084a64; }
+        :focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+        .hint { color: var(--muted); font-size: 0.95rem; margin-top: 0.4rem; }
+        @media (max-width: 30rem) {
+            h1 { font-size: 1.75rem; }
+            button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Weather Lookup</h1>
+        <p>Find the current weather for a city using Open-Meteo.</p>
+
+        <form action="weather.php" method="post">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city"
+                   placeholder="San Jose, California"
+                   minlength="2" maxlength="100" required
+                   aria-describedby="city-hint">
+            <p class="hint" id="city-hint">Add a state or country for places that share a name, such as Paris, France.</p>
+
+            <fieldset>
+                <legend>Temperature units</legend>
+                <label class="unit"><input type="radio" name="unit" value="fahrenheit" checked> Fahrenheit (&deg;F, mph)</label>
+                <label class="unit"><input type="radio" name="unit" value="celsius"> Celsius (&deg;C, km/h)</label>
+            </fieldset>
+
+            <button type="submit">Get Weather</button>
+        </form>
+    </main>
+</body>
+</html>
